@@ -1,21 +1,21 @@
 import { Hero } from "@/components/sections/Hero";
-import { ToolsStrip } from "@/components/sections/ToolsStrip";
+import { Plans } from "@/components/sections/Plans";
 import { Proof } from "@/components/sections/Proof";
 import { Work } from "@/components/sections/Work";
 import { WhatIDo } from "@/components/sections/WhatIDo";
-import { Process } from "@/components/sections/Process";
-import { Journey } from "@/components/sections/Journey";
+import { HowIWork } from "@/components/sections/HowIWork";
+import { PlayInvite } from "@/components/sections/PlayInvite";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <ToolsStrip />
+      <Plans />
       <Proof />
       <Work />
       <WhatIDo />
-      <Process />
-      <Journey />
+      <HowIWork />
+      <PlayInvite />
     </>
   );
 }

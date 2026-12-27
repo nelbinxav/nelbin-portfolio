@@ -1,0 +1,253 @@
+/* Nelbin: The Automation Run. Loaded only with the game chunk.
+   Its own dark retro surface, on the site's palette: ink, paper, orange, surface, green. */
+
+.ar-root {
+  --ar-ink: #151513;
+  --ar-ink-2: #1d1d1a;
+  --ar-paper: #f3f0e8;
+  --ar-muted: #b5afa2;
+  --ar-orange: #ff5b1f;
+  --ar-green: #2f5d50;
+  --ar-mint: #a9e4c4;
+  --ar-line: rgb(243 240 232 / 0.16);
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  background: var(--ar-ink);
+  background-image: radial-gradient(rgb(243 240 232 / 0.05) 1px, transparent 1px);
+  background-size: 8px 8px;
+  color: var(--ar-paper);
+  outline: none;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ar-root { animation: ar-in 240ms var(--ease) both; }
+}
+@keyframes ar-in { from { opacity: 0; } }
+
+/* top bar */
+.ar-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem var(--gutter);
+  border-bottom: 2px solid var(--ar-orange);
+  background: var(--ar-ink);
+}
+.ar-bar-title { display: none; }
+@media (min-width: 900px) { .ar-bar-title { display: block; } }
+.ar-bar-tools { display: flex; gap: 0.5rem; }
+
+/* buttons: square-cornered, hard shadows, mono labels */
+.ar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 0;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.ar-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ar-btn-ghost { min-height: 2.25rem; padding: 0 0.75rem; color: var(--ar-paper); box-shadow: inset 0 0 0 1px var(--ar-line); }
+.ar-btn-primary {
+  background: var(--ar-orange);
+  color: var(--ar-ink);
+  box-shadow: 0 4px 0 #8f2c08, inset 0 0 0 2px var(--ar-ink);
+}
+.ar-btn-secondary { color: var(--ar-paper); box-shadow: 0 4px 0 #000, inset 0 0 0 2px var(--ar-paper); }
+.ar-btn-primary:active, .ar-btn-secondary:active { transform: translateY(3px); box-shadow: 0 1px 0 #8f2c08, inset 0 0 0 2px var(--ar-ink); }
+@media (hover: hover) {
+  .ar-btn-ghost:not(:disabled):hover { background: rgb(243 240 232 / 0.08); }
+  .ar-btn-primary:hover { background: #ff7440; }
+  .ar-btn-secondary:hover { background: rgb(243 240 232 / 0.08); }
+}
+.ar-root :focus-visible { outline: 2px solid var(--ar-mint); outline-offset: 3px; }
+.ar-link {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ar-paper);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  min-height: 2.75rem;
+}
+
+/* stage */
+.ar-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+}
+.ar-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px var(--ar-green), 8px 8px 0 4px #000;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* menus */
+.ar-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ar-panel {
+  width: min(100%, 38rem);
+  margin: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: rgb(21 21 19 / 0.94);
+  box-shadow: 0 0 0 2px var(--ar-paper), 0 0 0 4px #000, 8px 8px 0 4px var(--ar-orange);
+  text-align: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ar-panel { animation: ar-pop 220ms steps(4) both; }
+}
+@keyframes ar-pop { from { transform: translateY(8px); opacity: 0; } }
+.ar-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ar-mint);
+}
+.ar-logo { margin-top: 0.75rem; }
+.ar-logo-sub { margin-top: 0.75rem; }
+.ar-h {
+  margin-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.ar-lede { margin-top: 0.875rem; color: #d6d1c5; font-size: 0.9375rem; line-height: 1.55; max-width: 34rem; }
+.ar-how { margin-top: 1rem; display: grid; gap: 0.375rem; font-size: 0.875rem; color: #d6d1c5; }
+.ar-how li { display: flex; gap: 0.625rem; }
+.ar-how li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: 0.5em; background: var(--ar-orange); }
+.ar-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+.ar-actions-quiet { margin-top: 0.75rem; gap: 0.25rem 1.25rem; }
+.ar-meta { margin-top: 1rem; font-size: 0.8125rem; color: var(--ar-muted); }
+
+.ar-controls { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.375rem 1.25rem; font-size: 0.8125rem; color: var(--ar-muted); }
+.ar-controls kbd, .ar-keys kbd {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  padding: 0.0625rem 0.375rem;
+  color: var(--ar-paper);
+  box-shadow: inset 0 0 0 1px var(--ar-line), 0 2px 0 #000;
+}
+
+.ar-chips { margin-top: 1.125rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ar-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--ar-muted);
+  box-shadow: inset 0 0 0 1px var(--ar-line);
+}
+.ar-chips li[data-have="true"] { color: var(--ar-ink); background: var(--ar-orange); box-shadow: none; }
+.ar-chips[data-compact="true"] li { padding: 0.25rem 0.5rem; font-size: 0.625rem; }
+
+.ar-fact {
+  margin-top: 1.125rem;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  box-shadow: inset 3px 0 0 var(--ar-green), inset 0 0 0 1px var(--ar-line);
+}
+.ar-fact-v { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 600; color: var(--ar-paper); }
+.ar-fact-s { color: var(--ar-muted); font-size: 0.75rem; }
+
+.ar-stats { margin-top: 1.125rem; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+.ar-stats dt { font-size: 0.75rem; color: var(--ar-muted); }
+.ar-stats dd { font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ar-newbest { align-self: end; }
+.ar-newbest dd { font-size: 0.75rem; padding: 0.25rem 0.5rem; background: var(--ar-mint); color: var(--ar-ink); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* keyboard hint line */
+.ar-keys {
+  padding: 0 var(--gutter) 0.625rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--ar-muted);
+}
+
+/* touch pads */
+.ar-touch {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 0.5rem var(--gutter) max(0.75rem, env(safe-area-inset-bottom));
+}
+.ar-touch[data-active="false"] { opacity: 0.5; }
+.ar-pad {
+  min-height: 4.25rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ar-paper);
+  background: #24241f;
+  box-shadow: inset 0 0 0 2px var(--ar-line), 0 4px 0 #000;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.ar-pad:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--ar-line), 0 1px 0 #000; }
+.ar-pad-sm { width: 4.25rem; font-size: 1.25rem; }
+.ar-pad-jump { flex: 1; background: var(--ar-orange); color: var(--ar-ink); box-shadow: 0 4px 0 #8f2c08; }
+.ar-pad-approve { flex: 0.8; background: var(--ar-green); }
+.ar-touch ~ .ar-keys { display: none; }
+
+/* phones on their side: pads float over the bottom corners of the stage */
+@media (orientation: landscape) and (max-height: 560px) {
+  .ar-bar { padding-block: 0.25rem; }
+  .ar-btn-ghost { min-height: 2rem; }
+  .ar-touch {
+    position: absolute;
+    inset: auto 0 0 0;
+    justify-content: space-between;
+    pointer-events: none;
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .ar-touch .ar-pad { pointer-events: auto; opacity: 0.85; min-height: 3.5rem; }
+  .ar-pad-jump { flex: 0 0 8rem; }
+  .ar-stage { padding: 0.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ar-btn, .ar-pad { transition: none; }
+}

@@ -1,6 +1,6 @@
 import { profilePhoto } from "@/lib/photos";
 
-/** The one photo on the site. Shows a neutral frame, naming the file to add, until public/photos/profile.* exists. */
+/** The one photo on the site, shown untinted. Shows a neutral frame naming the file to add until public/photos/profile.* exists. */
 export function PhotoFrame({ alt, aspect, sizes, priority, className = "", position = "center" }: { alt: string; aspect: string; sizes: string; priority?: boolean; className?: string; position?: string }) {
   const photo = profilePhoto();
   return (
@@ -26,7 +26,6 @@ export function PhotoFrame({ alt, aspect, sizes, priority, className = "", posit
           <span className="photo-hint">Add public/photos/profile.jpg</span>
         </div>
       )}
-      <span className="photo-tint" aria-hidden="true" />
     </div>
   );
 }

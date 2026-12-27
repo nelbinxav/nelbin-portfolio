@@ -118,7 +118,7 @@ export const lanes: Lane[] = [
       "Product testing: campaigns, sign-in, payments and APIs",
       "Structured product feedback and gap analysis",
       "Course migration and video production (Premiere Pro, GoHighLevel)",
-      "Explaining systems to clients on calls, and troubleshooting with them",
+      "Explaining systems to GrowthClub.org's clients on calls, and troubleshooting with them",
       "HR operations automation: attendance, leave, payroll and HR letters",
     ],
     also: ["Figma-to-implementation", "Canva", "WordPress", "Pre-sales demos"],

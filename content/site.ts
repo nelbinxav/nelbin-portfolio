@@ -8,26 +8,23 @@ export const contact = {
 
 export const site = {
   name: "Nelbin Joseph",
-  title: "AI Automation & Systems Engineer",
+  title: "GTM Systems & AI Automation Engineer",
   currentRole: "AI and Automation Engineer",
   org: "GrowthClub.org",
   positioning:
-    "I design and build AI systems, automation, APIs, data workflows, internal tools and digital products to solve complex business problems and turn ideas into working systems.",
-  /** Shown under the hero headline: where the work happens, not another positioning line. */
-  growthLine:
-    "From lead generation and CRM workflows to AI systems and infrastructure, I turn fragmented processes into connected workflows.",
+    "I build go-to-market systems, from first lead to paying customer.",
   description:
-    "Nelbin Joseph is an AI automation and systems engineer. He can build connected systems for webinars, outreach, lead data, infrastructure and internal operations.",
+    "Nelbin Joseph builds go-to-market systems at GrowthClub.org: outbound, webinars, LinkedIn, content and follow-up, connected with AI, CRM and custom code.",
   /** Public URL on GitHub Pages. Change this if you later add a custom domain. */
   url: "https://nelbinxav.github.io/nelbin-portfolio",
   location: "Bengaluru, India",
   links: contact,
   /** Items with enabled:false are hidden until their page exists. */
   nav: [
+    { label: "What I can build", href: "/#plans", enabled: true },
     { label: "Work", href: "/#work", enabled: true },
-    { label: "What I do", href: "/#services", enabled: true },
-    { label: "Process", href: "/#process", enabled: true },
-    { label: "About", href: "/#journey", enabled: true },
+    { label: "Skills", href: "/#services", enabled: true },
+    { label: "How I work", href: "/#process", enabled: true },
     { label: "Contact", href: "#contact", enabled: true },
   ],
 } as const;

@@ -1,19 +1,12 @@
-/** The journey: one timeline, one line per step. */
+/** Background: a short story, then the timeline. */
 export const story = [
-  "I studied IT, worked in customer service and invigilated IELTS exams, then joined GrowthClub as a marketing automation executive.",
-  "Running campaigns by hand made the bottlenecks impossible to ignore, so I started removing them: scripts and workflows first, then integrations, dashboards and internal tools.",
-  "I still run and test campaigns, so I know what a system has to survive in practice, not just in a diagram.",
-];
-
-export const now = [
-  "Building automations, dashboards, internal tools and integrations",
-  "Running and testing client campaigns on Tantra, and sending product feedback",
-  "Assigning and coordinating work, and training the team on the systems",
-  "Talking directly with clients about the areas I handle",
+  "I studied IT, then worked in customer service. In 2023 I joined GrowthClub.org, where I found leads, cleaned lists and prepared outreach by hand.",
+  "The same slow steps kept coming back, so I began replacing them: first with small scripts, then with complete systems.",
+  "Today I build those systems, coordinate the work and train the team. I still run and test campaigns, so I know what a system has to survive once real people use it.",
 ];
 
 export const timeline = [
-  { dates: "Jul 2024 to present", title: "AI and Automation Engineer", org: "GrowthClub.org", note: "Replacing work the team repeats by hand with systems: webinars, outreach, lead data and infrastructure.", now: true },
+  { dates: "Jul 2024 to present", title: "AI and Automation Engineer", org: "GrowthClub.org", note: "Building the systems behind the company's client programs: webinars, outreach, lead data and AI.", now: true },
   { dates: "Apr 2024 to present", title: "Product Manager, Tantra", org: "GrowthClub.org", note: "Product and campaign work: testing, analytics and structured feedback on the product.", now: true },
   { dates: "Jun 2023 to Jul 2024", title: "Marketing Automation Executive", org: "GrowthClub.org", note: "Where it started: sourcing and cleaning leads, preparing outreach, and automating the repetitive steps." },
   { dates: "Nov 2022 to Jun 2023", title: "Customer Service Representative", org: "Landmark Group, Kochi", note: "Customer questions, orders, billing and returns across four channels. Trained other team members." },

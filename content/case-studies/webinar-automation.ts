@@ -2,15 +2,15 @@ import type { CaseStudy } from "./types";
 
 export const webinarAutomation: CaseStudy = {
   slug: "webinar-automation",
-  title: "Webinar Automation System",
-  eyebrow: "Case study 01 · GTM / Revenue Systems",
-  statement: "Turning fragmented webinar operations into one connected acquisition system.",
+  title: "The webinar engine",
+  eyebrow: "Case study: built at GrowthClub.org",
+  statement: "A webinar should not depend on someone remembering to copy a list",
   seoDescription:
-    "How fragmented webinar operations became one connected system: lead cleaning, outreach, registration, reminders, attendance and CRM follow-up, across 9+ client webinar programs.",
+    "How webinar campaigns at GrowthClub.org went from separate tools and copied lists to one flow, from the first invitation to sales follow-up, across 9+ programs.",
   facts: [
-    { label: "Context", value: "Client webinar programs, with client identities kept anonymous where needed" },
-    { label: "Scale", value: "9+ client webinar systems" },
-    { label: "Role", value: "End to end: the automation, the integrations and the operations around them" },
+    { label: "Context", value: "GrowthClub.org's client programs. Client names are left out" },
+    { label: "Scale", value: "9+ webinar programs" },
+    { label: "Role", value: "Most of the hands-on build: automation, integrations and setup" },
     { label: "Stack", value: "11 tools, connected by APIs and webhooks" },
   ],
   problem: {
@@ -39,28 +39,28 @@ export const webinarAutomation: CaseStudy = {
     connectedWith:
       "Stages are connected with Make.com, n8n, webhooks, APIs, Google Sheets and Apps Script.",
     nodes: [
-      { id: "sources", label: "Lead Sources", tool: "Apollo · LinkedIn", summary: "Prospect lists are sourced for the audience the webinar is meant to reach." },
-      { id: "cleaning", label: "Lead Cleaning / Validation", summary: "Duplicates and invalid records are removed against defined criteria before anyone is contacted." },
-      { id: "outreach", label: "Email + LinkedIn Outreach", summary: "Invitations go out to the cleaned list by email and on LinkedIn." },
-      { id: "registration", label: "Webinar Registration", summary: "People who accept register, and their details move on automatically instead of being copied across." },
-      { id: "webinargeek", label: "WebinarGeek", tool: "Webinar platform", summary: "Hosts the live session and records who registered and who joined." },
-      { id: "ghl", label: "GoHighLevel", tool: "CRM + sequences", summary: "Holds each contact and runs the automated sequences around the event." },
-      { id: "calendar", label: "Google Calendar", summary: "Registrants receive a calendar invitation for the session." },
-      { id: "reminders", label: "Reminder Sequences", summary: "Automated reminders go out ahead of the session." },
-      { id: "attendance", label: "Attendance", summary: "Attendance data comes back from the platform, so attendees and no-shows are known." },
-      { id: "nurture", label: "Post-Webinar Nurture", summary: "Attendees and non-attendees get different follow-up, without anyone sending it by hand." },
-      { id: "crm", label: "CRM / Sales Follow-up", summary: "Sales follow-up happens from the CRM, with the whole history of each contact in one place." },
+      { id: "sources", short: "Sources", label: "Lead Sources", tool: "Apollo · LinkedIn", summary: "Prospect lists are sourced for the audience the webinar is meant to reach." },
+      { id: "cleaning", short: "Clean / Validate", label: "Lead Cleaning / Validation", summary: "Duplicates and invalid records are removed against defined criteria before anyone is contacted." },
+      { id: "outreach", short: "Email + LinkedIn Outreach", label: "Email + LinkedIn Outreach", summary: "Invitations go out to the cleaned list by email and on LinkedIn." },
+      { id: "registration", short: "Registration", label: "Webinar Registration", summary: "People who accept register, and their details move on automatically instead of being copied across." },
+      { id: "webinargeek", short: "WebinarGeek", mono: true, label: "WebinarGeek", tool: "Webinar platform", summary: "Hosts the live session and records who registered and who joined." },
+      { id: "ghl", short: "GoHighLevel", mono: true, label: "GoHighLevel", tool: "CRM + sequences", summary: "Holds each contact and runs the automated sequences around the event." },
+      { id: "calendar", short: "Calendar", label: "Google Calendar", summary: "Registrants receive a calendar invitation for the session." },
+      { id: "reminders", short: "Reminders", label: "Reminder Sequences", summary: "Automated reminders go out ahead of the session." },
+      { id: "attendance", short: "Attendance", label: "Attendance", summary: "Attendance data comes back from the platform, so attendees and no-shows are known." },
+      { id: "nurture", short: "Nurture", label: "Post-Webinar Nurture", summary: "Attendees and non-attendees get different follow-up, without anyone sending it by hand." },
+      { id: "crm", short: "CRM", label: "CRM / Sales Follow-up", summary: "Sales follow-up happens from the CRM, with the whole history of each contact in one place." },
     ],
   },
   ownership: {
     level: "Implemented",
     statement:
-      "This is the kind of system I can design and build end to end: the automation and integrations between the tools, and the operational setup that keeps webinars running.",
+      "The company set the direction. I did most of the hands-on build: the automation and connections between the tools, and the setup that keeps webinars running.",
     did: [
-      "Design and build the automation and integrations between the tools",
+      "Built the automation and connections between the tools",
       "Set up the operations that keep a monthly webinar running",
-      "Test the whole flow and document how it works",
-      "Train the team to run it and fix it themselves",
+      "Tested the whole flow and documented how it works",
+      "Trained the team to run it and fix it themselves",
     ],
     didNot: [],
   },
@@ -71,9 +71,9 @@ export const webinarAutomation: CaseStudy = {
     { group: "Google Workspace", items: ["Google Workspace", "Google Sheets", "Apps Script"] },
   ],
   results: {
-    intro: "Three clients, three different outcomes.",
+    intro: "What the work led to",
     caveat:
-      "These are three separate engagements. They are not added together, and none of them caused another.",
+      "Results of three separate GrowthClub.org programs. I worked on the systems behind them as part of the team, and the numbers are not added together.",
     outcomes: [
       {
         client: "UK growth consultancy",
@@ -82,7 +82,7 @@ export const webinarAutomation: CaseStudy = {
         attribution: "Directly attributed to the webinars",
       },
       {
-        client: "Sales training / consulting client",
+        client: "Sales training company",
         value: "6",
         claim: "qualified sales calls from the first webinar",
       },

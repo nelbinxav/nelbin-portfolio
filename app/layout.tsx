@@ -1,15 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Geist, Geist_Mono, Mrs_Saint_Delafield } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionRoot } from "@/components/motion/MotionRoot";
 
-const display = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-instrument", display: "swap" });
-const sans = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-const signature = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", variable: "--font-signature", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap", preload: false });
+/*
+ * Self-hosted (latin subset, variable weight; SIL Open Font License), so builds never depend on the network.
+ * Headlines: Newsreader, upright only. Body: Geist. Figures and tool names: Geist Mono.
+ */
+const display = localFont({ src: "./fonts/Newsreader-Variable.woff2", weight: "200 800", style: "normal", variable: "--font-newsreader", display: "swap", fallback: ["Georgia", "serif"] });
+const sans = localFont({ src: "./fonts/Geist-Variable.woff2", weight: "100 900", style: "normal", variable: "--font-geist", display: "swap", fallback: ["system-ui", "sans-serif"] });
+const mono = localFont({ src: "./fonts/GeistMono-Variable.woff2", weight: "100 900", style: "normal", variable: "--font-geist-mono", display: "swap", preload: false, fallback: ["ui-monospace", "monospace"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#07070d", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#f3f0e8", colorScheme: "light" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -52,15 +55,9 @@ const jsonLd = {
   ],
 };
 
-/** Adds html.motion only when reduced motion is NOT requested; removes it if JS never gets ready. */
-const motionFlag = `(function(){var d=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!d.classList.contains('ready'))d.classList.remove('motion')},4000)}})();`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} ${signature.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
-      </head>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteNav />

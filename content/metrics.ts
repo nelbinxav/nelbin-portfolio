@@ -40,10 +40,10 @@ export const metrics: Metric[] = [
     id: "webinar-systems",
     value: 9,
     suffix: "+",
-    label: "Client webinar systems",
+    label: "Webinar programs set up",
     measures:
-      "Client webinar programs I have set up systems for, from registration through to CRM follow-up.",
-    scope: "Across clients",
+      "GrowthClub.org client programs I have set up webinar systems for, from registration through to CRM follow-up.",
+    scope: "GrowthClub.org programs",
   },
   {
     id: "paid-customers",
@@ -51,21 +51,22 @@ export const metrics: Metric[] = [
     suffix: "+",
     label: "Paid customers through webinar-led programs",
     measures:
-      "Paid customers generated for a UK fintech education and executive network client through webinar-led programs, with most of them coming through webinars.",
-    scope: "One client · UK fintech network",
+      "Paid customers for a UK fintech education network, through GrowthClub.org's webinar-led programs. Most of them came through webinars.",
+    scope: "One GrowthClub.org program",
   },
 ];
 
-/** Smaller facts shown under the headline numbers. Each is its own scope. */
-export interface MiniStat {
-  value: string;
-  label: string;
-  scope: string;
-}
-export const miniStats: MiniStat[] = [
-  { value: "1,000+", label: "Business email accounts created, organised or managed", scope: "Infrastructure" },
-  { value: "14", label: "Python scripts in one Cloudflare and DNS toolkit", scope: "Cloudflare toolkit" },
-  { value: "~60", label: "Emails in a lifecycle nurture program", scope: "Nurture system" },
-  { value: "40+", label: "Training videos re-edited for picture, sound and subtitles", scope: "Course migration" },
-  { value: "30–60 min → 30 s", label: "Setting up a lead-sourcing search, before and after automating it", scope: "One workflow" },
+/** Results of GrowthClub.org's client programs. Three separate programs, never added together. */
+export const results = [
+  { value: "40+", claim: "paid customers through webinar-led programs, most of them via webinars", who: "UK fintech education network" },
+  { value: "25+", claim: "qualified sales calls by the fourth webinar", who: "UK growth consultancy" },
+  { value: "6", claim: "qualified sales calls from the first webinar", who: "Sales training company" },
+];
+
+/** The scale of the work itself. Each line has its own scope. */
+export const scale = [
+  { value: "5M+", label: "Lead records worked with, from search to outreach", scope: "All my lead work" },
+  { value: "500K+", label: "Records one cleaning workflow can handle in minutes", scope: "Capacity, not a result" },
+  { value: "1,000+", label: "Business email accounts created, organised or managed", scope: "Sending setup" },
+  { value: "~60", label: "Emails in one follow-up program", scope: "One program" },
 ];

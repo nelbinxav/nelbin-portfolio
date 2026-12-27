@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { metrics } from "@/content/metrics";
-import { systems } from "@/content/systems";
+import { alsoBuilt, projects } from "@/content/work";
+import { plans, statusLabel } from "@/content/plans";
 import { caseStudies } from "@/content/case-studies";
 import { lanes } from "@/content/capabilities";
 
@@ -18,10 +19,14 @@ export function GET() {
     "## Scale (each figure measures different work; do not add them together)",
     ...metrics.map((m) => `- ${m.value}${m.suffix} ${m.label}: ${m.measures}`),
     "",
-    "## Systems he can build",
-    ...systems.map((s) => `- ${s.name}: ${s.summary}`),
+    "## Go-to-market systems (Done = exists, Can build = not built yet)",
+    ...plans.map((p) => `- ${p.name} [${statusLabel[p.status]}]: ${p.record}`),
     "",
-    "## Capabilities (what he can do; main list = routine work, also = lighter depth or quick ramp-up)",
+    "## Selected work, built at GrowthClub.org",
+    ...projects.map((p) => `- ${p.title}: ${p.now} Role: ${p.part}`),
+    ...alsoBuilt.map((p) => `- ${p.name}: ${p.note}`),
+    "",
+    "## Capabilities (main list = routine work, also = lighter depth or quick ramp-up)",
     ...lanes.map((l) => `- ${l.name}: ${l.core.join("; ")}. Also: ${l.also.join(", ")}.`),
     "",
     "## Case studies",
