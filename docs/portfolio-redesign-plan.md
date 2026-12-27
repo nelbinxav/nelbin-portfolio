@@ -194,3 +194,37 @@ This replaces section 11. The desk, rail, page re-ordering and DNS dry run are r
 - DNS and domains are one line under "Also built", plus the technical list.
 - The "Stage notes" expander and GSAP Flip are gone from the tiles.
 - Undo: `.claude/snapshots/before-gtm-copy-2026-12-27.tar.gz`.
+
+## 13. Whole-page redesign: "every dot is a lead" (2026-12-27, local, awaiting review)
+
+The copy and page order from section 12 stay. The look changes. This replaces Palette A and the serif headings in the earlier sections.
+
+- Idea: the portrait is exactly 5,000 dots, each standing for 1,000 lead records (5M+). The dots run through the chosen plan in the planner, come back as counted results (40, 25, 6), and the last one is the "Book a call" button.
+- Portrait: `components/dots/DotPortrait.tsx`. A lens under the pointer shows the photo; a button shows all of it. `npm run portrait` rebuilds the dots and the cut-out from the photo (the crop and face area are set at the top of `scripts/portrait.mjs`).
+- Planner: `components/dots/DotStream.tsx` draws the dots; it stops when off-screen. The number of dots is decoration, not a measured result.
+- Palette: orange `#ff5b1f`, ink `#141414`, paper `#f2f2ef`, stone `#e2e2dd`, green `#2f5d50`. Type: Geist only.
+- Reduced motion: the dots start in place and do not travel. Without JavaScript, a still image shows.
+- No outside code was copied; the references were used for ideas only.
+- Undo: commit `84d6ef9` is the version before this.
+
+## 14. "I can" (2026-12-27, local, awaiting review). This is the current home page
+
+The owner turned down two looks the same day: the dots (section 13) and a patch-bay rack of tools. Reasons given: the photo was cropped, the box of tools did not look good, and the copy described the job at the company instead of what they can do.
+
+- Photo: the original studio portrait, whole and never cropped. Its grey backdrop is continued in CSS (`.studio` in `app/can.css`), with colours sampled from the photo's own edges.
+- Copy: `content/can.ts`. Headings say "I can", and the reader is "you". The company is named only as the credit under the results and in the work history. `proof` says what has been built and how much of it was Nelbin's.
+- Six abilities, each with something to try (`components/can/Demos.tsx`), on its own paper colour. All data in them is made up and labelled. The lead search is a small word reader (`components/can/parse.ts`), not AI, and says so.
+- Nine plans: a plain list that opens to show the steps and where to start.
+- Backups in `.claude/snapshots/`: `dots-redesign-2026-12-27.tar.gz`, `patch-bay-2026-12-27.tar.gz`.
+- Once approved, remove what is no longer used: `components/dots`, `components/plans`, `components/work`, the old files in `components/sections` (keep `PlayInvite.tsx`), their CSS, the dot images and `scripts/portrait.mjs`.
+
+### 14.1 Creative layer (2026-12-27)
+
+The owner approved the theme and asked for more creativity without changing it. Layout, copy, colours and photo stay the same; only behaviour was added.
+
+- First screen (`components/can/Studio.tsx`): a lamp follows the pointer and lights the backdrop behind Nelbin. Six papers can be pulled down behind them. Grey, the original, is the default.
+- `npm run studio` rebuilds the two layers this needs, `person.webp` and `shade.webp`, from the photo. They load after the page.
+- Sections: each coloured paper unrolls once when it is reached.
+- Demos: the search sentence types itself once and marks the words it understood; an approved draft gets a stamp; plan steps appear in order.
+- With reduced motion none of this moves, and papers change at once. Without JavaScript the page looks as before.
+- Backup from before this: `.claude/snapshots/i-can-2026-12-27.tar.gz`.

@@ -18,11 +18,11 @@ export function WhatIDo() {
         </div>
 
         <h3 id="tools-title" className="h2 mt-20">The plan picks the tools</h3>
-        <dl className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+        <dl className="tools">
           {toolGroups.map((g) => (
-            <div key={g.job} className="border-t border-[var(--line-strong)] py-5">
-              <dt className="font-medium">{g.job}</dt>
-              <dd className="mt-1 text-[var(--fg-2)]">{g.tools.join(", ")}</dd>
+            <div key={g.job}>
+              <dt className="text-[var(--fg-3)]">{g.job}</dt>
+              <dd className="h3">{g.tools.join(", ")}</dd>
             </div>
           ))}
         </dl>

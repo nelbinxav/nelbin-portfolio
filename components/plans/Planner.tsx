@@ -3,22 +3,25 @@
 import { useRef, useState } from "react";
 import { plans, statusLabel } from "@/content/plans";
 import { emailHref } from "@/lib/links";
-import { FlowDiagram } from "@/components/diagrams/FlowDiagram";
+import { DotStream } from "@/components/dots/DotStream";
 import { Arrow } from "@/components/ui/Arrow";
 
-/** Nine go-to-market plans. Choosing one draws the system behind it; the orange stage is the one to build first. */
+/** Nine go-to-market plans, set as a poster. Choosing one runs the dots through its stages; orange is the stage to build first. */
 export function Planner() {
   const [i, setI] = useState(0);
+  const [stage, setStage] = useState<number | null>(null);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const p = plans[i];
-  const first = p.nodes.find((n) => n.highlight)!;
+  const first = p.nodes.findIndex((n) => n.highlight);
+  const shown = stage ?? first;
 
+  const choose = (n: number) => { setI(n); setStage(null); };
   const onKey = (e: React.KeyboardEvent) => {
     const step = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
     const next = (i + step + plans.length) % plans.length;
-    setI(next);
+    choose(next);
     refs.current[next]?.focus();
   };
 
@@ -27,7 +30,7 @@ export function Planner() {
   )}`;
 
   return (
-    <div className="planner">
+    <div className="mt-10">
       <div className="plan-list" role="radiogroup" aria-labelledby="plans-title">
         {plans.map((x, n) => (
           <button
@@ -38,42 +41,47 @@ export function Planner() {
             aria-checked={n === i}
             tabIndex={n === i ? 0 : -1}
             className="plan-opt"
-            onClick={() => setI(n)}
+            onClick={() => choose(n)}
             onKeyDown={onKey}
           >
-            <span>{x.name}</span>
-            <span className="plan-status" data-status={x.status}>{statusLabel[x.status]}</span>
+            {x.name}<span className="plan-status">{statusLabel[x.status]}</span>
           </button>
         ))}
       </div>
 
-      <div className="plan-view">
-        <div key={p.id}>
-          <h3 className="h3 max-w-[34ch]">{p.ask}</h3>
-          <p className="mt-3 text-[var(--ink-2)]">
-            <span className="font-medium text-[var(--ink)]">{statusLabel[p.status]}.</span> {p.record}
+      <div className="plan-head">
+        <h3 className="h3">{p.ask}</h3>
+        <p className="text-[var(--fg-2)]"><span className="font-medium text-[var(--fg)]">{statusLabel[p.status]}.</span> {p.record}</p>
+      </div>
+
+      <div className="line" style={{ "--n": p.nodes.length } as React.CSSProperties}>
+        <DotStream stages={p.nodes.length} first={first} active={stage} />
+        <ol className="stages" aria-label={`${p.name} system, ${p.nodes.length} stages`}>
+          {p.nodes.map((n, s) => (
+            <li key={n.id}>
+              <button type="button" className="stage" aria-pressed={s === shown} onClick={() => setStage(s)}>
+                <span className="font-medium">{n.label}</span>
+                <span className="small text-[var(--fg-3)]">{n.tool}</span>
+                {s === first ? <span className="stage-first">Build first</span> : null}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="plan-foot">
+        <div aria-live="polite">
+          <p className="h3">{p.nodes[shown].label}</p>
+          <p className="mt-3 max-w-[42rem] text-[var(--fg-2)]">
+            {p.nodes[shown].summary}{shown === first ? ` I'd start here. ${p.first}` : ""}
           </p>
-          <div className="mt-8">
-            <FlowDiagram
-              nodes={p.nodes}
-              cols={{ sm: 2, md: 3, lg: p.nodes.length === 8 || p.nodes.length === 4 ? 4 : 3 }}
-              interactive
-              label={`${p.name} system, ${p.nodes.length} stages`}
-              caption="Orange is the stage I would build first. Select any stage to see what it does."
-              idle={
-                <div>
-                  <p className="font-medium">I&apos;d start with &ldquo;{first.label}&rdquo;</p>
-                  <p className="mt-2 max-w-[42rem] text-[var(--ink-2)]">{p.first}</p>
-                </div>
-              }
-            />
-          </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href={mail} className="btn btn-primary">Email me about this <Arrow /></a>
-            {p.work ? <a href={`#${p.work}`} className="btn btn-secondary">See the real one <Arrow direction="down" /></a> : null}
-          </div>
+        </div>
+        <div className="flex flex-wrap gap-3 lg:justify-end">
+          <a href={mail} className="btn btn-primary">Email me about this <Arrow /></a>
+          {p.work ? <a href={`#${p.work}`} className="btn btn-secondary">See the real one <Arrow direction="down" /></a> : null}
         </div>
       </div>
+      <p className="small mt-8 text-[var(--fg-3)]">The dots show the idea: some people drop out at every stage. The proportions are not real figures.</p>
     </div>
   );
 }

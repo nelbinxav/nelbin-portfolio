@@ -93,9 +93,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <section id="approach" className="tone-surface section">
         <div className="wrap">
           <div data-shift><Head n="02" label="Approach" title="From the client's process to a system that runs" /></div>
-          <ol className="steps mt-12" data-shift>
+          <ol className="steps mt-12" style={{ "--steps": 4 } as React.CSSProperties} data-shift>
             {cs.approach.map((a, i) => (
-              <li key={a.step}>
+              <li key={a.step} className="flex gap-3">
                 <span className="mono pt-[3px] text-[var(--ink-3)]">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="font-medium leading-snug">{a.step}</h3>

@@ -14,8 +14,10 @@ export interface Project {
   tools: string[];
   figure?: { value: string; label: string };
   /** A workflow diagram, or one of the drawn examples in components/work/Examples.tsx. */
-  visual?: { kind: "flow"; nodes: FlowNode[]; cols: { sm: number; md: number; lg: number }; caption: string } | { kind: "search" } | { kind: "replies" };
-  layout: "wide" | "split" | "split-reverse" | "half";
+  visual: { kind: "flow"; nodes: FlowNode[]; cols: { sm: number; md: number; lg: number }; caption: string } | { kind: "search" } | { kind: "replies" } | { kind: "channels" } | { kind: "words"; words: string[] };
+  /** Width on the board, out of 12. */
+  size: 12 | 7 | 5;
+  tone: "white" | "orange" | "ink" | "surface" | "green";
   caseStudy?: string;
 }
 
@@ -29,7 +31,8 @@ export const projects: Project[] = [
     tools: ["Apollo", "LinkedIn", "Make.com", "n8n", "WebinarGeek", "GoHighLevel", "Apps Script"],
     figure: { value: "9+", label: "webinar programs set up" },
     visual: { kind: "flow", nodes: webinarAutomation.architecture.nodes, cols: { sm: 2, md: 3, lg: 6 }, caption: "The 11 stages, in the order a contact meets them" },
-    layout: "wide",
+    size: 12,
+    tone: "white",
     caseStudy: "webinar-automation",
   },
   {
@@ -41,7 +44,8 @@ export const projects: Project[] = [
     tools: ["Apollo", "Python", "CSV", "Google Sheets"],
     figure: { value: "500K+", label: "records the cleaning workflow can handle in minutes" },
     visual: { kind: "search" },
-    layout: "split",
+    size: 7,
+    tone: "orange",
   },
   {
     id: "linkedin-assistant",
@@ -52,7 +56,8 @@ export const projects: Project[] = [
     tools: ["Make.com", "Unipile", "OpenAI"],
     figure: { value: "50+", label: "Make.com modules in the workflow" },
     visual: { kind: "replies" },
-    layout: "split-reverse",
+    size: 5,
+    tone: "ink",
   },
   {
     id: "content-engine",
@@ -72,7 +77,8 @@ export const projects: Project[] = [
         { id: "publish", label: "Scheduled post", tool: "Cernio", summary: "Only the approved post is scheduled." },
       ],
     },
-    layout: "split",
+    size: 7,
+    tone: "surface",
   },
   {
     id: "one-list",
@@ -81,7 +87,9 @@ export const projects: Project[] = [
     now: "One prospect list is worked across all three. It is built, and in end-to-end testing.",
     part: "I led the work and coordinated the people building it.",
     tools: ["Unipile", "Email APIs"],
-    layout: "half",
+    visual: { kind: "channels" },
+    size: 5,
+    tone: "white",
   },
   {
     id: "hr-app",
@@ -90,7 +98,9 @@ export const projects: Project[] = [
     now: "One desktop app handles all four, and it is live. It isn't GTM. It shows what I do when the right tool doesn't exist.",
     part: "I designed it and built it myself.",
     tools: ["Electron"],
-    layout: "half",
+    visual: { kind: "words", words: ["Attendance", "Leave", "Payroll", "HR letters"] },
+    size: 12,
+    tone: "green",
   },
 ];
 

@@ -19,14 +19,14 @@ npm run build && npm start   # builds the static site to ./out and serves it
 |---|---|
 | Name, role, contact links, site URL, nav | `content/site.ts` |
 | Colours, type, spacing, motion | `app/globals.css` (design tokens at the top) |
-| First screen | `content/hero.ts` |
-| Go-to-market plans and their done / can build labels | `content/plans.ts` |
+| First screen, the six "I can" parts and the plan wording | `content/can.ts` |
+| The six demos | `components/can/` |
+| Steps and status of the nine plans | `content/plans.ts` |
 | Results and scale | `content/metrics.ts` |
-| Selected work | `content/work.ts` |
 | A full case study | `content/case-studies/` |
 | Skills, process, background | `content/skills.ts`, `content/capabilities.ts` (technical list), `content/method.ts`, `content/experience.ts` |
 | Tools | `content/tools.ts` |
-| Your photo | `public/photos/profile.jpg`, then run `npm run photos` to regenerate the responsive sizes |
+| Your photo | `public/photos/profile.jpg`, then run `npm run photos` to regenerate the responsive sizes, and `npm run studio` for the first-screen layers |
 
 Adding a case study is one data file in `content/case-studies/` plus an entry in its `index.ts`.
 

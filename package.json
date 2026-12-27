@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "npx serve out",
     "photos": "node scripts/photos.mjs",
+    "studio": "node scripts/studio.mjs",
+    "portrait": "node scripts/portrait.mjs",
     "lint": "tsc --noEmit"
   },
   "dependencies": {

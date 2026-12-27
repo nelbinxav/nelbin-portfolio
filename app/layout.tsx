@@ -8,9 +8,8 @@ import { MotionRoot } from "@/components/motion/MotionRoot";
 
 /*
  * Self-hosted (latin subset, variable weight; SIL Open Font License), so builds never depend on the network.
- * Headlines: Newsreader, upright only. Body: Geist. Figures and tool names: Geist Mono.
+ * Everything: Geist, large and tight for headlines. Figures and tool names: Geist Mono.
  */
-const display = localFont({ src: "./fonts/Newsreader-Variable.woff2", weight: "200 800", style: "normal", variable: "--font-newsreader", display: "swap", fallback: ["Georgia", "serif"] });
 const sans = localFont({ src: "./fonts/Geist-Variable.woff2", weight: "100 900", style: "normal", variable: "--font-geist", display: "swap", fallback: ["system-ui", "sans-serif"] });
 const mono = localFont({ src: "./fonts/GeistMono-Variable.woff2", weight: "100 900", style: "normal", variable: "--font-geist-mono", display: "swap", preload: false, fallback: ["ui-monospace", "monospace"] });
 
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#f3f0e8", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#6f6866", colorScheme: "light" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -57,7 +56,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <SiteNav />
