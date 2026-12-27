@@ -15,8 +15,8 @@ export const site = {
     "I can build your go-to-market system, from first lead to paying customer.",
   description:
     "Nelbin Joseph can build your go-to-market system: outbound, webinars, LinkedIn, content and follow-up, connected with AI, CRM and custom code.",
-  /** Public URL on GitHub Pages. Change this if you later add a custom domain. */
-  url: "https://nelbinxav.github.io/nelbin-portfolio",
+  /** Public URL. Canonical links, the sitemap and share images all use it. */
+  url: "https://nelbinjoseph.com",
   location: "Bengaluru, India",
   links: contact,
   /** Items with enabled:false are hidden until their page exists. */

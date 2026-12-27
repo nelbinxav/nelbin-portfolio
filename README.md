@@ -1,9 +1,9 @@
 # Nelbin Joseph: portfolio
 
 Personal portfolio of Nelbin Joseph, GTM Systems & AI Automation Engineer.
-Live: https://nelbinxav.github.io/nelbin-portfolio/
+Live: https://nelbinjoseph.com
 
-Built with Next.js (static export), TypeScript, Tailwind CSS v4 and Lenis. Deployed to GitHub Pages by GitHub Actions on every push to `main`.
+Built with Next.js (static export), TypeScript, Tailwind CSS v4 and Lenis. Hosted on Cloudflare: `npm run deploy` (needs `wrangler login` or a `CLOUDFLARE_API_TOKEN`). A push to `main` also updates the older GitHub Pages copy.
 
 ## Run it
 
@@ -36,6 +36,5 @@ Adding a case study is one data file in `content/case-studies/` plus an entry in
 
 - Client names are intentionally left out. Say plainly how much of each piece of work was Nelbin's.
 - "Done" means a system exists. "Can build" means the skill is there but that exact system does not exist yet. Never mix the two.
-- If you add a custom domain, set `url` in `content/site.ts` and remove the base path in `.github/workflows/pages.yml`.
 
 All text, imagery and photographs are © Nelbin Joseph. The source code structure may be used as a reference, but please do not reuse the content or photo.
