@@ -52,7 +52,7 @@ export function SiteNav() {
   }, [open]);
 
   return (
-    <header className="nav" data-home={pathname === "/"} data-scrolled={scrolled} data-open={open}>
+    <header className="nav" data-home={pathname === "/"} data-paper={pathname.startsWith("/systems")} data-scrolled={scrolled} data-open={open}>
       <div className="wrap flex h-full items-center justify-between">
         <Link href="/" className="wordmark" onClick={() => setOpen(false)} aria-label={`${site.name}, home`}>
           {site.name}

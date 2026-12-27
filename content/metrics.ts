@@ -62,11 +62,3 @@ export const results = [
   { value: "25+", claim: "qualified sales calls by the fourth webinar", who: "UK growth consultancy" },
   { value: "6", claim: "qualified sales calls from the first webinar", who: "Sales training company" },
 ];
-
-/** The scale of the work itself. Each line has its own scope. */
-export const scale = [
-  { value: "5M+", label: "Lead records worked with, from search to outreach", scope: "All my lead work" },
-  { value: "500K+", label: "Records one cleaning workflow can handle in minutes", scope: "Capacity, not a result" },
-  { value: "1,000+", label: "Business email accounts created, organised or managed", scope: "Sending setup" },
-  { value: "~60", label: "Emails in one follow-up program", scope: "One program" },
-];

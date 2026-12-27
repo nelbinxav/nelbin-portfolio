@@ -228,3 +228,11 @@ The owner approved the theme and asked for more creativity without changing it. 
 - Demos: the search sentence types itself once and marks the words it understood; an approved draft gets a stamp; plan steps appear in order.
 - With reduced motion none of this moves, and papers change at once. Without JavaScript the page looks as before.
 - Backup from before this: `.claude/snapshots/i-can-2026-12-27.tar.gz`.
+
+### 14.2 Case study, moments between sections, new game (2026-12-27)
+
+- Clean-up from section 14 is done: old section components, both old games, dot images, GSAP, Geist Mono and unused CSS are gone. They remain in git history (`a067d17` and earlier).
+- Case study (`/systems/webinar-automation`): same voice and papers as the home page. Same facts; the results come from `content/metrics.ts`.
+- Character (`components/nelbin/figure.ts`): a slim cut-paper figure, with the face traced from the photo's measurements. One set of shapes is used on the page and in the game. Never lighten the skin colours.
+- Between sections (`components/nelbin/Between.tsx`): Nelbin pulls the six papers across as you scroll, sits on the edge of the results and looks at the pointer, and paper offcuts can be swept about. All are still under reduced motion.
+- Game (`components/coffee-run/`): "Coffee run", one button, no work content. It replaces Automation Run and the paused "Out of the Grid". Only the best distance is stored, in the visitor's browser.

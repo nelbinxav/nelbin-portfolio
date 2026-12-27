@@ -1,10 +1,4 @@
-/** Background: a short story, then the timeline. */
-export const story = [
-  "I studied IT, then worked in customer service. In 2023 I joined GrowthClub.org, where I found leads, cleaned lists and prepared outreach by hand.",
-  "The same slow steps kept coming back, so I began replacing them: first with small scripts, then with complete systems.",
-  "Today I build those systems, coordinate the work and train the team. I still run and test campaigns, so I know what a system has to survive once real people use it.",
-];
-
+/** Work and study, newest first. */
 export const timeline = [
   { dates: "Jul 2024 to present", title: "AI and Automation Engineer", org: "GrowthClub.org", note: "Building the systems behind the company's client programs: webinars, outreach, lead data and AI.", now: true },
   { dates: "Apr 2024 to present", title: "Product Manager, Tantra", org: "GrowthClub.org", note: "Product and campaign work: testing, analytics and structured feedback on the product.", now: true },

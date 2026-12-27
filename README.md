@@ -3,7 +3,7 @@
 Personal portfolio of Nelbin Joseph, GTM Systems & AI Automation Engineer.
 Live: https://nelbinxav.github.io/nelbin-portfolio/
 
-Built with Next.js (static export), TypeScript, Tailwind CSS v4, GSAP and Lenis. Deployed to GitHub Pages by GitHub Actions on every push to `main`.
+Built with Next.js (static export), TypeScript, Tailwind CSS v4 and Lenis. Deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
 ## Run it
 
@@ -18,21 +18,23 @@ npm run build && npm start   # builds the static site to ./out and serves it
 | To change | Edit |
 |---|---|
 | Name, role, contact links, site URL, nav | `content/site.ts` |
-| Colours, type, spacing, motion | `app/globals.css` (design tokens at the top) |
+| Colours, type, spacing, motion | `app/globals.css` (tokens at the top), `app/can.css` (sections) |
 | First screen, the six "I can" parts and the plan wording | `content/can.ts` |
 | The six demos | `components/can/` |
+| The drawn character, and the moments between sections | `components/nelbin/` (`npm run figure -- sheet.png` draws a review sheet) |
+| The game | `components/coffee-run/` |
 | Steps and status of the nine plans | `content/plans.ts` |
-| Results and scale | `content/metrics.ts` |
+| Results | `content/metrics.ts` |
 | A full case study | `content/case-studies/` |
 | Skills, process, background | `content/skills.ts`, `content/capabilities.ts` (technical list), `content/method.ts`, `content/experience.ts` |
 | Tools | `content/tools.ts` |
-| Your photo | `public/photos/profile.jpg`, then run `npm run photos` to regenerate the responsive sizes, and `npm run studio` for the first-screen layers |
+| Your photo | `public/photos/profile.jpg`, then run `npm run studio` |
 
 Adding a case study is one data file in `content/case-studies/` plus an entry in its `index.ts`.
 
 ## Notes
 
-- Client names are intentionally left out. Ownership wording (Built, Led, Implemented, Contributed, Worked with) is defined in `content/ownership.ts`.
+- Client names are intentionally left out. Say plainly how much of each piece of work was Nelbin's.
 - "Done" means a system exists. "Can build" means the skill is there but that exact system does not exist yet. Never mix the two.
 - If you add a custom domain, set `url` in `content/site.ts` and remove the base path in `.github/workflows/pages.yml`.
 

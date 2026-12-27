@@ -10,7 +10,8 @@ import { skills } from "@/content/skills";
 import { toolGroups } from "@/content/tools";
 import { Demo } from "@/components/can/Demos";
 import { Studio } from "@/components/can/Studio";
-import { PlayInvite } from "@/components/sections/PlayInvite";
+import { CoffeeRun } from "@/components/coffee-run/CoffeeRun";
+import { Offcuts, PaperWalk, Sitter } from "@/components/nelbin/Between";
 import { Arrow } from "@/components/ui/Arrow";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -59,6 +60,8 @@ export default function Home() {
         ))}
       </section>
 
+      <PaperWalk />
+
       <section id="plans" className="section" aria-labelledby="plans-title">
         <div className="wrap">
           <h2 id="plans-title" className="h2 max-w-[18ch]">How do you want to win customers?</h2>
@@ -84,6 +87,7 @@ export default function Home() {
       </section>
 
       <section id="proof" className="section led" aria-labelledby="proof-title">
+        <Sitter />
         <div className="wrap">
           <h2 id="proof-title" className="h2">It has worked before</h2>
           <ul>
@@ -95,7 +99,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="services" className="section" aria-labelledby="do-title">
+      <section id="services" className="section floor" aria-labelledby="do-title">
+        <Offcuts />
         <div className="wrap">
           <h2 id="do-title" className="h2">Everything else I can do</h2>
           <div className="able">
@@ -127,7 +132,13 @@ export default function Home() {
         </div>
       </section>
 
-      <PlayInvite />
+      <section id="play" className="play" aria-labelledby="play-title">
+        <div className="wrap">
+          <h2 id="play-title" className="h2">Fancy a coffee run?</h2>
+          <p className="lead mt-6 max-w-[42rem]">Press space, click or tap to jump, and hold for a higher jump. Every bump costs a coffee. When the tray is empty, the run is over.</p>
+        </div>
+        <CoffeeRun />
+      </section>
     </>
   );
 }

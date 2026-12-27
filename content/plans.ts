@@ -19,8 +19,6 @@ export interface Plan {
   record: string;
   nodes: FlowNode[];
   first: string;
-  /** Id of the project in content/work.ts that shows it. */
-  work?: string;
 }
 
 export const plans: Plan[] = [
@@ -30,7 +28,6 @@ export const plans: Plan[] = [
     ask: "Fill a live session with the right people, then turn the audience into sales calls",
     status: "done",
     record: "Set up for 9+ webinar programs at GrowthClub.org.",
-    work: "webinar-engine",
     first: "People who registered and didn't come already said yes once. They need a different message from the people who stayed to the end.",
     nodes: [
       { id: "find", label: "Find the audience", tool: "Apollo · LinkedIn", summary: "Build a list of the people the session is meant for." },
@@ -49,7 +46,6 @@ export const plans: Plan[] = [
     ask: "Start conversations with companies that have never heard of us",
     status: "done",
     record: "Lead search, list cleaning and email campaigns, done at GrowthClub.org.",
-    work: "lead-list",
     first: "Good writing can't save a bad list. When the right people are on it, the message has a chance.",
     nodes: [
       { id: "define", label: "Define the buyer", tool: "ICP criteria", summary: "Agree on who is worth contacting, and who isn't, before any search." },
@@ -66,7 +62,6 @@ export const plans: Plan[] = [
     ask: "Reach decision-makers where they already talk about their work",
     status: "done",
     record: "Done as part of a team. I built part of the assistant.",
-    work: "linkedin-assistant",
     first: "The connection request is the easy part. Conversations get lost when a reply waits two days for an answer.",
     nodes: [
       { id: "list", label: "Build the list", tool: "Sales Navigator", summary: "Find people by role, company and activity." },
@@ -83,7 +78,6 @@ export const plans: Plan[] = [
     ask: "Publish often enough to be remembered, without someone writing all week",
     status: "done",
     record: "Built at GrowthClub.org, with a person approving every post.",
-    work: "content-engine",
     first: "AI can draft all day. Deciding what deserves the company's name on it is a person's job, so I design around that step.",
     nodes: [
       { id: "research", label: "Research", tool: "News · RSS", summary: "Collect topics worth writing about." },
@@ -113,7 +107,6 @@ export const plans: Plan[] = [
     ask: "Reach one list by email, LinkedIn and WhatsApp without stepping on ourselves",
     status: "testing",
     record: "Built, and now in end-to-end testing. I led the work.",
-    work: "one-list",
     first: "Three tools with three copies of the list will contact the same person three times. One list has to be in charge.",
     nodes: [
       { id: "list", label: "One list", tool: "Shared source", highlight: true, summary: "Every channel reads from the same list of prospects." },

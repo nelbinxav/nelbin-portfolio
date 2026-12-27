@@ -257,3 +257,63 @@ body:has(.studio-in:not([data-paper="grey"])) .nav[data-home="true"][data-scroll
   .ways details[open] li { animation: say var(--t-base) var(--ease) calc(var(--k) * 70ms) both; }
 }
 @media (prefers-reduced-motion: reduce) { .roll { animation: none !important; } .roll[data-state="up"] { display: none; } }
+
+/* ==========================================================================
+   BETWEEN THE SECTIONS: Nelbin as a paper figure (components/nelbin), offcuts, and the coffee run
+   ========================================================================== */
+.walk { overflow: hidden; padding-top: 3rem; }
+.walk svg { display: block; }
+.walk + .section { padding-top: 4rem; }
+.led { position: relative; }
+.sitter { position: absolute; z-index: 1; overflow: visible; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2)); width: 3.5rem; height: 6.65rem; top: -4.2rem; pointer-events: none; }
+@media (min-width: 1024px) { .sitter { width: 6.5rem; height: 12.35rem; top: -7.8rem; } }
+.floor { position: relative; overflow: hidden; }
+.floor > .wrap { position: relative; z-index: 1; }
+.offcuts { position: absolute; inset: auto 0 0; width: 100%; height: 18rem; pointer-events: none; }
+
+.play { padding-top: var(--section-y); }
+.run { position: relative; margin-top: 3rem; height: clamp(21rem, 58svh, 36rem); overflow: hidden; background: #b6bee2; outline: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.run canvas { display: block; width: 100%; height: 100%; }
+.run[data-mode="run"] { cursor: pointer; }
+.run-score { position: absolute; top: 1.25rem; left: max(var(--gutter), calc((100vw - var(--maxw)) / 2)); display: flex; align-items: baseline; gap: 0.875rem; font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; pointer-events: none; }
+.run-score[hidden] { display: none; }
+.run-score small { font-size: 1rem; letter-spacing: 0; }
+.run-pause { position: absolute; top: 1rem; right: max(var(--gutter), calc((100vw - var(--maxw)) / 2)); box-shadow: inset 0 0 0 1px rgb(20 20 20 / 0.45); }
+.run-card { position: absolute; top: 40%; left: 50%; display: grid; justify-items: center; gap: 1rem; transform: translate(-50%, -50%); text-align: center; }
+.run-card strong { display: block; font-size: clamp(3.5rem, 2.4rem + 4vw, 6rem); font-weight: 500; line-height: 1; letter-spacing: -0.06em; }
+.run-card .btn { min-height: 3.25rem; padding-inline: 1.5rem; font-size: 1.0625rem; }
+.run[data-mode="over"] .run-score { visibility: hidden; }
+@media (max-width: 767px) { .run-card { top: 27%; } }
+
+/* ==========================================================================
+   CASE STUDY: the same papers, one system
+   ========================================================================== */
+.nav[data-paper="true"][data-scrolled="false"]:not([data-open="true"]) { background: transparent; }
+.case-top { padding: calc(var(--nav-h) + 2.5rem) 0 clamp(4rem, 9vw, 7rem); background: radial-gradient(110% 120% at 60% 40%, #b9cedd, #93aec2); }
+.case-back { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 500; }
+.case-top h1 { margin-top: clamp(2rem, 6vw, 5rem); max-width: 19ch; font-weight: 500; font-size: clamp(2.625rem, 1.3rem + 5.2vw, 5.5rem); line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance; }
+.case-top .lead { margin-top: 2rem; color: var(--ink); }
+.case-two { display: grid; gap: 2.5rem 4rem; }
+.case-list { margin-top: 2rem; border-bottom: 1px solid var(--line-strong); }
+.case-list li { padding-block: 1rem; border-top: 1px solid var(--line-strong); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+.case-flow { padding-block: var(--section-y); background: radial-gradient(110% 90% at 50% 50%, #b8ccb7, #8faa90); --fg-2: #26302a; }
+.case-sheet { display: grid; margin-top: 3rem; overflow: hidden; }
+.case-sheet ol { padding: clamp(1rem, 2.5vw, 2rem); }
+.case-sheet li { position: relative; }
+.case-sheet li button { position: relative; width: 100%; min-height: 2.75rem; padding: 0.375rem 0.75rem 0.375rem 2.5rem; border-radius: 8px; text-align: left; font-size: 1.0625rem; line-height: 1.3; }
+.case-sheet li button::before { content: ""; position: absolute; z-index: 1; left: 0.875rem; top: 50%; width: 0.75rem; height: 0.75rem; margin-top: -0.375rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.case-sheet li:not(:last-child)::after { content: ""; position: absolute; left: 1.1875rem; top: 50%; width: 2px; height: 100%; background: var(--line-strong); transition: background-color var(--t-base) var(--ease); }
+.case-sheet li[data-past="true"]::after { background: var(--ink); }
+.case-sheet li[data-past="true"] button::before { background: var(--ink); }
+.case-sheet li button[aria-pressed="true"] { font-weight: 500; }
+.case-sheet li button[aria-pressed="true"]::before { background: var(--orange); box-shadow: 0 0 0 4px rgb(255 91 31 / 0.24); }
+@media (hover: hover) { .case-sheet li button:hover { background: #f1f1ee; } }
+.case-now { display: grid; align-content: space-between; justify-items: start; gap: 2rem; min-height: 19rem; padding: clamp(1.5rem, 4vw, 3.5rem); background: #f7f6f3; }
+.case-now .h3 { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); line-height: 1.04; letter-spacing: -0.04em; }
+.steps5.case-steps { gap: 2.5rem 2rem; }
+@media (min-width: 900px) {
+  .case-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case-sheet { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .steps5.case-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) { .case-now > div { animation: say var(--t-base) var(--ease) both; } }
